@@ -1,0 +1,20 @@
+/**
+ * protocol.js
+ * Definición del protocolo WebSocket
+ */
+const WS_EVENTS = Object.freeze({
+  AUTH: "AUTH",
+  SESSION_JOIN: "SESSION:JOIN",
+  SESSION_LEAVE: "SESSION:LEAVE",
+  GAME_SEAT: "GAME:SEAT",
+  GAME_BET: "GAME:BET",
+  GAME_START: "GAME:START",
+  GAME_ACTION: "GAME:ACTION",
+  GAME_STATE: "GAME:STATE",
+  ACK: "ACK",
+  ERROR: "ERROR",
+  SESSION_NEW_ROUND: "SESSION:NEW_ROUND",
+  SESSION_REDIRECT: "SESSION:REDIRECT",
+});
+
+module.exports = { WS_EVENTS };
