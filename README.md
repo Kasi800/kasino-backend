@@ -69,17 +69,39 @@ Todo el entorno de persistencia y ejecución está contenerizado para levantar e
 2. **Configurar variables de entorno:**
    Crea un archivo `.env` en la raíz basándote en `.env.example`:
    ```env
+   # Database Configuration
+   DB_HOST=db
+   DB_USER=test
+   DB_PASSWORD=test
+   DB_NAME=test_db
+   DB_ROOT_PASSWORD=root
+
+   #Redis
+   REDIS_URL=
+   REDIS_HOST=localhost
+   REDIS_PORT=6379
+   REDIS_DB=0
+   REDIS_SESSION_TTL_SECONDS=21600
+
+   #MongoDB
+   MONGO_URI=mongodb://localhost:27017
+   MONGO_DB_NAME=kasino_logs
+
+   # PHPMyAdmin Configuration
+   PMA_HOST=db
+   PMA_USER=root
+   PMA_PASSWORD=root
+
+   # Ports Configuration
    PORT=3000
-   JWT_SECRET=tu_clave_secreta_super_segura
+   DB_PORT=3306
+   PHPMYADMIN_PORT=8080
 
-   MYSQL_HOST=localhost
-   MYSQL_PORT=3306
-   MYSQL_USER=root
-   MYSQL_PASSWORD=rootpassword
-   MYSQL_DATABASE=kasino_db
-
-   MONGO_URI=mongodb://localhost:27017/kasino_logs
-   REDIS_URL=redis://localhost:6379
+   # PHP Configuration (para phpMyAdmin)
+   PHP_MEMORY_LIMIT=256M
+   PHP_MAX_EXECUTION_TIME=30
+   PHP_UPLOAD_MAX_FILESIZE=20M
+   PHP_POST_MAX_SIZE=20M
    ```
 
 3. **Levantar la infraestructura con Docker Compose:**
@@ -88,14 +110,11 @@ Todo el entorno de persistencia y ejecución está contenerizado para levantar e
    ```
 
 4. **Ejecutar el esquema inicial de MySQL:**
-   Importa el archivo `database/kasinoDB.sql` en tu instancia de MySQL para crear las tablas, índices y datos semilla de los juegos.
+   Importa el archivo `dump/kasinoDB.sql` en tu instancia de MySQL para crear las tablas, índices y datos semilla de los juegos.
 
-5. **Iniciar Backend y Frontend:**
+5. **Iniciar Backend:**
    ```bash
    # En /backend
-   npm install && npm run dev
-
-   # En /frontend
    npm install && npm run dev
    ```
 
@@ -106,11 +125,11 @@ Todo el entorno de persistencia y ejecución está contenerizado para levantar e
 ### API REST (Gestión y Auditoría)
 * `POST /api/auth/register` — Registro de usuario e inicialización automática de Wallet.
 * `POST /api/auth/login` — Autenticación y emisión de token JWT.
-* `GET /api/wallet/my-balance` — Consulta de saldo actual.
-* `GET /api/wallet/transactions` — Historial paginado de movimientos financieros.
+* `GET /api/me/wallet` — Consulta de wallet actual.
+* `GET /api/me/wallet/transactions` — Historial paginado de movimientos financieros.
 * `GET /api/games` — Catálogo de juegos y límites de apuesta.
-* `POST /api/games/session` — Creación de nueva mesa/sesión.
-* `GET /api/history/replay/:sessionId` — Recuperación del log completo de una partida desde MongoDB.
+* `POST /api/game-sessions` — Creación de nueva mesa/sesión.
+* `GET /api/game-sessions/:sessionId/replay` — Recuperación del log completo de una partida desde MongoDB.
 
 ### Eventos WebSocket (Gameplay)
 * **Cliente ➔ Servidor:** `JOIN_ROOM`, `PLAYER_ACTION` (`BET`, `CALL`, `FOLD`, `HIT`, `STAND`), `CHAT_MESSAGE`.
@@ -122,8 +141,8 @@ Todo el entorno de persistencia y ejecución está contenerizado para levantar e
 
 - [x] **Sprint 1:** Arquitectura, Dockerización, BD Híbrida y Autenticación JWT.
 - [x] **Sprint 2:** Core Financiero (Wallets, Transacciones ACID) y Lobby.
-- [ ] **Sprint 3:** Motor de Juego Base, WebSocket Gateway, RNG Seguro y Logs en MongoDB.
-- [ ] **Sprint 4:** Implementación de Juegos (Slots, Ruleta, Blackjack y Póker).
+- [x] **Sprint 3:** Motor de Juego Base, WebSocket Gateway, RNG Seguro y Logs en MongoDB.
+- [x] **Sprint 4:** Implementación de Juegos (Slots, Ruleta, Blackjack y Póker).
 - [ ] **Sprint 5:** Sistema Social, Daily Rewards (Rachas), Rankings y Panel de Administración.
 
 ---
