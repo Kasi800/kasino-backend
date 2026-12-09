@@ -1,6 +1,6 @@
 # 🎰 KasiNo — Plataforma de Casino Online en Tiempo Real
 
-![Status](https://img.shields.io/badge/Status-Completado%20-green?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed%20-green?style=for-the-badge)
 ![Node.js](https://img.shields.io/badge/Node.js-JavaScript-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Logs-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
