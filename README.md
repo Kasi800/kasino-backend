@@ -1,6 +1,6 @@
 # 🎰 KasiNo — Plataforma de Casino Online en Tiempo Real
 
-![Status](https://img.shields.io/badge/Status-En%20Desarrollo-yellow?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completado%20-green?style=for-the-badge)
 ![Node.js](https://img.shields.io/badge/Node.js-JavaScript-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-Logs-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
@@ -114,7 +114,6 @@ Todo el entorno de persistencia y ejecución está contenerizado para levantar e
 
 5. **Iniciar Backend:**
    ```bash
-   # En /backend
    npm install && npm run dev
    ```
 
@@ -143,7 +142,7 @@ Todo el entorno de persistencia y ejecución está contenerizado para levantar e
 - [x] **Sprint 2:** Core Financiero (Wallets, Transacciones ACID) y Lobby.
 - [x] **Sprint 3:** Motor de Juego Base, WebSocket Gateway, RNG Seguro y Logs en MongoDB.
 - [x] **Sprint 4:** Implementación de Juegos (Slots, Ruleta, Blackjack y Póker).
-- [ ] **Sprint 5:** Sistema Social, Daily Rewards (Rachas), Rankings y Panel de Administración.
+- [x] **Sprint 5:** Sistema Social, Daily Rewards (Rachas), Rankings y Panel de Administración.
 
 ---
 
